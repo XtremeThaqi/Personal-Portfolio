@@ -70,11 +70,11 @@ export default function Nav() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="fixed top-0 left-0 right-0 p-3 sm:p-6 bg-transparent z-50 pointer-events-none overflow-hidden"
+            className="fixed top-0 left-0 right-0 p-3 md:p-6 bg-transparent z-50 pointer-events-none overflow-hidden"
         >
             <div className="flex justify-center pointer-events-auto">
                 {/* Main container */}
-                <div className="relative flex items-center justify-center gap-6 sm:gap-10 md:gap-12 lg:gap-16 px-2 sm:px-8 md:px-10 lg:px-12 py-1.5 sm:py-2 md:py-4 border-[#2c2c2c] bg-zinc-900/70 backdrop-blur-md border rounded-2xl w-full max-w-md md:w-auto md:max-w-5xl mx-auto overflow-hidden">
+                <div className="relative flex items-center justify-center p-1 md:px-10 md:py-4 lg:px-12 border-[#2c2c2c] bg-zinc-900/70 backdrop-blur-md border rounded-2xl w-full max-w-xs md:w-auto md:max-w-5xl mx-auto overflow-hidden">
                     {/* Desktop nav links */}
                     <div className="hidden md:flex items-center gap-10 lg:gap-14">
                         {navData.map((item) => (
@@ -101,8 +101,8 @@ export default function Nav() {
                         ))}
                     </div>
 
-                    {/* Mobile icons with labels */}
-                    <div className="md:hidden flex w-full items-stretch justify-between">
+                    {/* Mobile: icons only; each link is named by its aria-label */}
+                    <div className="md:hidden flex w-full">
                         {navData.map((item) => {
                             const isActive = activeTab === item.id;
                             return (
@@ -110,16 +110,16 @@ export default function Nav() {
                                     key={item.id}
                                     href={item.href}
                                     onClick={(e) => goTo(e, item)}
+                                    aria-label={item.name}
                                     aria-current={isActive ? 'location' : undefined}
                                     whileTap={{ scale: 0.9 }}
                                     draggable="false"
-                                    className={`flex min-h-11 min-w-[3.25rem] flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition-colors ${isActive ? 'text-white bg-white/5' : 'text-zinc-400 hover:text-white'}`}
+                                    className={`relative flex h-12 flex-1 items-center justify-center rounded-xl text-xl transition-colors ${isActive ? 'text-white bg-white/10' : 'text-zinc-400 hover:text-white'}`}
                                 >
-                                    <span className="text-xl">{item.icon}</span>
-                                    <span className="text-[11px] font-medium leading-none tracking-wide">{item.name}</span>
+                                    {item.icon}
                                     <span
                                         aria-hidden="true"
-                                        className={`h-0.5 w-4 rounded-full transition-colors ${isActive ? 'bg-red-500' : 'bg-transparent'}`}
+                                        className={`absolute bottom-1 h-0.5 w-4 rounded-full transition-colors ${isActive ? 'bg-red-500' : 'bg-transparent'}`}
                                     />
                                 </motion.a>
                             );

@@ -9,23 +9,26 @@ import { projects } from "./projectsData";
 const delay = (ms) => ({ animationDelay: `${ms}ms` });
 
 // Back-to-front placement of the decorative screenshot stack (desktop only).
+// The back two are fanned out and zoomed in on the laptop screen (scale-150), then
+// brightened, so the parts that peek out show real screen content. The front one
+// sits on top with a stronger shadow and a ring.
 const stackLayout = [
-    "right-0 top-0 rotate-[7deg] opacity-50",
-    "right-[9%] top-[14%] -rotate-[4deg] opacity-75",
-    "right-[18%] top-[30%] rotate-[1.5deg]",
+    { card: "right-0 top-0 rotate-6 shadow-black/60", image: "scale-150 brightness-125" },
+    { card: "right-16 top-16 -rotate-3 shadow-black/60", image: "scale-150 brightness-125" },
+    { card: "right-32 top-32 rotate-1 z-10 shadow-black/80 ring-1 ring-white/10", image: "" },
 ];
 
 export default function Home({ showCv = false }) {
     const stack = projects.slice(0, stackLayout.length).reverse();
 
     return (
-        <section id="home" className="relative min-h-screen bg-gradient-to-b from-black via-zinc-950 to-black flex items-center px-5 sm:px-8 overflow-hidden">
-            <div className="z-10 mx-auto grid w-full max-w-6xl items-center gap-16 pt-28 pb-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-                <div>
+        <section id="home" className="relative flex items-center overflow-hidden bg-gradient-to-b from-black via-zinc-950 to-black px-5 pt-32 pb-16 sm:px-8 lg:min-h-screen">
+            <div className="z-10 mx-auto grid w-full max-w-6xl items-center gap-x-8 gap-y-16 lg:grid-cols-12">
+                <div className="lg:col-span-7">
                     {/* Status */}
                     <p
                         style={delay(0)}
-                        className="animate-fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-3.5 py-1.5 text-sm font-medium text-zinc-300"
+                        className="animate-fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-3 py-1.5 text-sm font-medium text-zinc-300"
                     >
                         <span className="relative flex size-2" aria-hidden="true">
                             <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
@@ -35,11 +38,11 @@ export default function Home({ showCv = false }) {
                     </p>
 
                     <h1 style={delay(40)} className="animate-fade-up">
-                        <span className="block text-4xl sm:text-5xl lg:text-[56px] font-black tracking-tighter leading-none text-white">
+                        <span className="block text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none text-white">
                             Erblin Thaqi
                         </span>
                         {/* TODO(Erblin): edit this headline — keep it a specific statement of what you do. */}
-                        <span className="mt-5 block max-w-2xl text-[28px] sm:text-4xl lg:text-[44px] font-semibold leading-[1.15] tracking-tight text-zinc-200">
+                        <span className="mt-4 block max-w-2xl text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight text-zinc-200">
                             I build web apps for{" "}
                             <span className="text-red-500">restaurants and small businesses</span>
                             {" "}— from design to database.
@@ -49,7 +52,7 @@ export default function Home({ showCv = false }) {
                     {/* Buttons */}
                     <div
                         style={delay(100)}
-                        className={`animate-fade-up mt-10 flex flex-col sm:flex-row gap-4 ${showCv ? "mb-4" : "mb-10"}`}
+                        className="animate-fade-up mt-8 flex flex-col sm:flex-row gap-4"
                     >
                         <a
                             href="#contact"
@@ -67,7 +70,7 @@ export default function Home({ showCv = false }) {
                     </div>
 
                     {showCv && (
-                        <div style={delay(140)} className="animate-fade-up mb-10">
+                        <div style={delay(140)} className="animate-fade-up mt-4">
                             <a
                                 href={CV_URL}
                                 download
@@ -80,7 +83,7 @@ export default function Home({ showCv = false }) {
                     )}
 
                     {/* Socials */}
-                    <div style={delay(180)} className="animate-fade-up flex gap-4">
+                    <div style={delay(180)} className="animate-fade-up mt-8 flex gap-4">
                         {socialLinks.map((social) => (
                             <a
                                 key={social.label}
@@ -100,20 +103,20 @@ export default function Home({ showCv = false }) {
                 <div
                     aria-hidden="true"
                     style={delay(160)}
-                    className="animate-fade-up relative hidden lg:block aspect-[5/4] w-full"
+                    className="animate-fade-up relative hidden aspect-square w-full lg:col-span-5 lg:block"
                 >
-                    <div className="absolute inset-[15%] rounded-full bg-red-600/15 blur-3xl" />
+                    <div className="absolute inset-12 rounded-full bg-red-600/15 blur-3xl" />
                     {stack.map((project, i) => (
                         <div
                             key={project.title}
-                            className={`absolute aspect-[4/3] w-[78%] overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl shadow-black/60 ${stackLayout[i]}`}
+                            className={`absolute aspect-[4/3] w-3/4 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl ${stackLayout[i].card}`}
                         >
                             <Image
                                 src={project.image}
                                 alt=""
                                 fill
-                                sizes="(min-width: 1280px) 400px, 32vw"
-                                className="object-cover"
+                                sizes="(min-width: 1216px) 350px, 28vw"
+                                className={`object-cover ${stackLayout[i].image}`}
                             />
                         </div>
                     ))}
