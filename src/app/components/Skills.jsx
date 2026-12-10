@@ -93,7 +93,7 @@ export default function Skills() {
   ];
 
   return (
-    <section className="py-32 bg-gradient-to-b from-black via-zinc-950 to-black text-white" id="skills">
+    <section className="pt-32 pb-12 sm:pb-16 bg-gradient-to-b from-black via-zinc-950 to-black text-white" id="skills">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 15 }}

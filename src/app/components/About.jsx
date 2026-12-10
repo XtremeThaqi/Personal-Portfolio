@@ -27,7 +27,6 @@ export default function About() {
             icon: <FaServer className="text-4xl text-red-500" />,
             title: "Backend",
             description: "PHP, Laravel",
-            indent: true, // to apply ml-12 on this one
         },
         {
             icon: <FaDatabase className="text-4xl text-red-500" />,
@@ -120,7 +119,7 @@ export default function About() {
                         {expertise.map((item, index) => (
                             <div
                                 key={index}
-                                className={`flex items-center gap-6 ${item.indent ? "ml-12" : ""}`}
+                                className="flex items-center gap-6"
                             >
                                 <div className="p-4 bg-zinc-900/70 backdrop-blur-md border border-zinc-800/50 rounded-xl shadow-lg">
                                     {item.icon}
