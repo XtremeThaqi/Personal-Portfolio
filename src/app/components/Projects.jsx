@@ -6,9 +6,10 @@ import Image from "next/image";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { projects } from "./projectsData";
 
-// The screenshot takes 60% of the row on desktop (minus the column gap); full width below.
+// The screenshot takes 3 of 5 columns (60%) of the max-w-6xl row on desktop, minus the
+// frame padding; full width below.
 const IMAGE_SIZES =
-  "(min-width: 1280px) 700px, (min-width: 1024px) calc(60vw - 60px), calc(100vw - 40px)";
+  "(min-width: 1216px) 648px, (min-width: 1024px) calc(60vw - 80px), calc(100vw - 56px)";
 
 function projectLinks(project) {
   const links = [];
@@ -33,21 +34,21 @@ export default function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative scroll-mt-20 sm:scroll-mt-24 bg-gradient-to-b from-black via-zinc-950 to-black pt-16 sm:pt-20 pb-4 px-5 sm:px-8 overflow-hidden"
+      className="relative overflow-hidden bg-gradient-to-b from-black via-zinc-950 to-black px-5 py-16 sm:px-8 lg:py-24"
     >
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="relative z-10 mx-auto max-w-6xl">
         <motion.h2
           id="projects-heading"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-3xl min-[430px]:text-4xl md:text-5xl font-bold text-start tracking-wide text-stone-200"
+          className="text-4xl sm:text-5xl font-bold tracking-tight text-white"
         >
           Selected work
         </motion.h2>
 
-        <ol className="mt-6 divide-y divide-zinc-900">
+        <ol className="mt-8 divide-y divide-zinc-900">
           {projects.map((project, index) => {
             const links = projectLinks(project);
             const imageRight = index % 2 === 1;
@@ -60,10 +61,10 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5 }}
-                className={`grid items-center gap-8 py-12 sm:py-16 last:pb-0 lg:gap-12 ${imageRight ? "lg:grid-cols-[2fr_3fr]" : "lg:grid-cols-[3fr_2fr]"}`}
+                className="grid items-center gap-8 py-12 first:pt-0 last:pb-0 lg:grid-cols-5 lg:gap-12 lg:py-16"
               >
                 {/* Screenshot (60% of the row on desktop) */}
-                <div className={`group ${imageRight ? "lg:order-2" : ""}`}>
+                <div className={`group lg:col-span-3 ${imageRight ? "lg:order-2" : ""}`}>
                   {/* Duplicate of the primary button for pointer users; hidden from keyboard/AT. */}
                   <a
                     href={links[0]?.href}
@@ -71,20 +72,22 @@ export default function Projects() {
                     rel="noopener noreferrer"
                     tabIndex={-1}
                     aria-hidden="true"
-                    className="relative block aspect-[4/3] overflow-hidden rounded-2xl border border-zinc-800/80 bg-[#151515]"
+                    className="block rounded-3xl border border-zinc-800 bg-[#0a0a0a] p-2 sm:p-3"
                   >
-                    <Image
-                      src={project.image}
-                      alt={`Screenshot of ${project.title}`}
-                      fill
-                      sizes={IMAGE_SIZES}
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
+                    <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-[#151515]">
+                      <Image
+                        src={project.image}
+                        alt={`Screenshot of ${project.title}`}
+                        fill
+                        sizes={IMAGE_SIZES}
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      />
+                    </span>
                   </a>
                 </div>
 
                 {/* Text */}
-                <div className={`flex flex-col gap-5 ${imageRight ? "lg:order-1" : ""}`}>
+                <div className={`lg:col-span-2 ${imageRight ? "lg:order-1" : ""}`}>
                   <div>
                     <p aria-hidden="true" className="text-5xl sm:text-6xl font-bold leading-none tracking-tight text-zinc-700">
                       {number}
@@ -95,18 +98,18 @@ export default function Projects() {
                     <p className="mt-3 max-w-prose text-base leading-relaxed text-zinc-400">
                       {project.description}
                     </p>
-                    <p className="mt-4 text-sm text-zinc-300">
+                    <p className="mt-3 text-sm text-zinc-300">
                       <span className="mr-2 text-xs font-semibold uppercase tracking-widest text-zinc-500">My role</span>
                       {project.role}
                     </p>
                   </div>
 
                   {/* Tech tags */}
-                  <ul className="flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
+                  <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
                     {project.technologies.map((tech) => (
                       <li
                         key={tech}
-                        className="px-3.5 py-1.5 text-[13px] font-medium bg-[#1c1c1c] border border-[#2c2c2c] text-stone-200 rounded-lg"
+                        className="rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-sm text-zinc-200"
                       >
                         {tech}
                       </li>
@@ -114,7 +117,7 @@ export default function Projects() {
                   </ul>
 
                   {/* Links */}
-                  <div className="flex flex-wrap gap-3">
+                  <div className="mt-8 flex flex-wrap gap-3">
                     {links.map((link, i) => (
                       <motion.a
                         key={link.label}

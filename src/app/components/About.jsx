@@ -25,7 +25,6 @@ const stack = [
             { icon: <FaPhp className="text-purple-400" />, name: "PHP" },
             { icon: <FaLaravel className="text-rose-500" />, name: "Laravel" },
             { icon: <SiMysql className="text-blue-400" />, name: "MySQL" },
-            { icon: <FaPython className="text-[#4B8BBE]" />, name: "Python" },
         ],
     },
     {
@@ -33,49 +32,41 @@ const stack = [
         items: [
             { icon: <FaGitAlt className="text-[#F1502F]" />, name: "Git" },
             { icon: <FaFigma className="text-red-400" />, name: "Figma" },
+            { icon: <FaPython className="text-[#4B8BBE]" />, name: "Python" },
         ],
     },
 ];
 
 export default function About() {
     return (
-        <section className="scroll-mt-16 bg-gradient-to-b from-black via-zinc-950 to-black pt-28 pb-16 sm:pt-32 sm:pb-20 px-5 sm:px-8" id="about">
-            <div className="max-w-6xl mx-auto">
-                <div className="max-w-3xl space-y-8">
-                    <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        viewport={{ once: true }}
-                        className="space-y-2"
-                    >
-                        <h2 className="text-5xl font-bold text-gray-200">
-                            About Me
-                        </h2>
-                        <div className="flex items-center gap-4">
-                            <div className="w-16 h-1 bg-red-500 rounded-full"></div>
-                            <p className="text-xl text-zinc-300">
-                                Full-Stack Developer
-                            </p>
-                        </div>
-                    </motion.div>
+        <section className="bg-gradient-to-b from-black via-zinc-950 to-black px-5 py-16 sm:px-8 lg:py-24" id="about">
+            <div className="mx-auto max-w-6xl">
+                <motion.h2
+                    initial={{ opacity: 0, y: -20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    viewport={{ once: true }}
+                    className="text-4xl sm:text-5xl font-bold tracking-tight text-white"
+                >
+                    About Me
+                </motion.h2>
 
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="space-y-6"
-                    >
-                        <p className="text-lg text-zinc-300 leading-relaxed">
-                            Hi there! I&apos;m <span className="font-bold">Erblin Thaqi</span>, a passionate full-stack developer from Kosovo.
-                            I specialize in building modern web applications with React, Next.js, and PHP/Laravel.
-                        </p>
-                        <p className="text-lg text-zinc-300 leading-relaxed">
-                            What I enjoy most about development is seeing an idea turn into something real. I like experimenting with different approaches, solving problems, and improving my work as I learn.
-                        </p>
-                    </motion.div>
-                </div>
+                <motion.div
+                    initial={{ opacity: 0, x: -50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                    className="mt-8 max-w-3xl space-y-5"
+                >
+                    <p className="text-lg text-zinc-300 leading-relaxed">
+                        I&apos;m a full-stack developer from Kosovo. I build websites and web apps for restaurants and small
+                        businesses — the design, the front end, and the backend that runs it, using React, Next.js and Laravel.
+                    </p>
+                    <p className="text-lg text-zinc-300 leading-relaxed">
+                        I like taking a project from a rough idea to something real people use, and I care about the details
+                        that make it feel fast and easy.
+                    </p>
+                </motion.div>
 
                 {/* Stack */}
                 <motion.div
@@ -83,10 +74,10 @@ export default function About() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: 0.1 }}
-                    className="mt-12 rounded-2xl border border-zinc-800/70 bg-zinc-900/40 p-5 sm:p-6"
+                    className="mt-8 rounded-2xl border border-zinc-800/70 bg-zinc-900/40 p-6 lg:p-8"
                 >
                     <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">Stack</h3>
-                    <div className="mt-4 grid gap-6 md:grid-cols-[3fr_2fr_1.2fr] md:gap-8">
+                    <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-8">
                         {stack.map(({ group, items }) => (
                             <div key={group}>
                                 <h4 className="text-sm font-medium text-zinc-400">{group}</h4>
@@ -111,13 +102,13 @@ export default function About() {
                     whileInView={{ opacity: 1 }}
                     transition={{ delay: 0.2 }}
                     viewport={{ once: true }}
-                    className="pt-12"
+                    className="mt-8"
                 >
                     <motion.a
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         href="#contact"
-                        className="inline-block px-10 py-5 border border-[#1f1f1f] text-center text-white font-medium rounded-2xl text-lg transition-all duration-300 ease-in-out bg-[#141414] hover:border-[#2c2c2c] hover:bg-zinc-800/40"
+                        className="inline-block px-10 py-4 border border-[#1f1f1f] text-center text-white font-medium rounded-2xl transition-all duration-300 ease-in-out bg-[#141414] hover:border-[#2c2c2c] hover:bg-zinc-800/40"
                     >
                         Contact Me
                     </motion.a>

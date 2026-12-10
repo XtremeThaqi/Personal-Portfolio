@@ -24,6 +24,12 @@ body {
   height: 10px;
 }
 
+/* Where a section lands when a nav link is clicked: about 32px below the fixed nav
+   at every breakpoint (the nav is taller from md up, and section padding grows at lg). */
+section[id] {
+  @apply scroll-mt-10 md:scroll-mt-12 lg:scroll-mt-6;
+}
+
 /* Short, subtle entrance animation (CSS-only, works before/without JS) */
 @keyframes fade-up {
   from {

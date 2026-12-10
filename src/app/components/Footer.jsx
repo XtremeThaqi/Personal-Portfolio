@@ -9,23 +9,23 @@ import { socialLinks, socialAriaLabel, CV_URL } from "./socialLinks";
 export default function Footer({ showCv = false }) {
 
     return (
-        <footer className="relative w-full bg-black border-t border-zinc-800/50 py-12 sm:py-16 px-5 sm:px-8">
+        <footer className="relative w-full bg-black border-t border-zinc-800/50 px-5 py-12 sm:px-8 lg:py-16">
             <div className="max-w-6xl mx-auto">
                 {/* Top section: Logo + Socials */}
-                <div className="flex flex-col md:flex-row justify-between items-center gap-10 mb-12">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
                     {/* Logo & tagline */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
-                        className="text-center md:text-left"
+                        className="text-left"
                     >
                         <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-red-600 tracking-tight">
                             Erblin Thaqi
                         </h2>
                         <p className="mt-2 text-sm sm:text-base text-zinc-500 font-light">
-                            Full-Stack Developer • Crafting digital experiences
+                            Full-Stack Developer • Web apps for restaurants and small businesses
                         </p>
                     </motion.div>
 
@@ -35,7 +35,7 @@ export default function Footer({ showCv = false }) {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: 0.1 }}
-                        className="flex items-center gap-5"
+                        className="flex items-center gap-4"
                     >
                         {socialLinks.map((social) => (
                             <motion.a
@@ -54,12 +54,12 @@ export default function Footer({ showCv = false }) {
                 </div>
 
                 {/* Bottom section: Copyright + Back to top */}
-                <div className="flex flex-col sm:flex-row justify-between items-center gap-6 text-sm text-zinc-500 border-t border-zinc-800/50 pt-8">
+                <div className="mt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 text-sm text-zinc-500 border-t border-zinc-800/50 pt-8">
                     <p>
                         © {new Date().getFullYear()} Erblin Thaqi. All rights reserved.
                     </p>
 
-                    <div className="flex flex-wrap items-center justify-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                         {showCv && (
                             <motion.a
                                 href={CV_URL}
