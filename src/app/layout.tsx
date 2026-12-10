@@ -5,13 +5,12 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
-// Used to build absolute URLs for og:image etc. Set NEXT_PUBLIC_SITE_URL to the
-// production domain; on Vercel the production URL is picked up automatically.
+// Used to build absolute URLs for og:image etc. Order: an explicit override,
+// then Netlify's build-time URL (the site's main address), then the production
+// domain. There is deliberately no localhost fallback.
+const PRODUCTION_URL = "https://erblinthaqi.netlify.app";
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+  process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || PRODUCTION_URL;
 
 const title = "Erblin Thaqi";
 const socialTitle = "Erblin Thaqi — Full-Stack Developer";
