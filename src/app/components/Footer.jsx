@@ -6,7 +6,7 @@ import { FaArrowUp } from "react-icons/fa";
 import { FiDownload } from "react-icons/fi";
 import { socialLinks, socialAriaLabel, CV_URL } from "./socialLinks";
 
-export default function Footer() {
+export default function Footer({ showCv = false }) {
 
     return (
         <footer className="relative w-full bg-black border-t border-zinc-800/50 py-12 sm:py-16 px-5 sm:px-8">
@@ -60,15 +60,17 @@ export default function Footer() {
                     </p>
 
                     <div className="flex flex-wrap items-center justify-center gap-3">
-                        <motion.a
-                            href={CV_URL}
-                            download
-                            whileTap={{ scale: 0.9 }}
-                            className="flex items-center gap-2 px-5 py-2 bg-zinc-900/70 backdrop-blur-md border-zinc-800/50 justify-center text-sm border border-[#1f1f1f] text-white font-medium rounded-2xl hover:border-[#2c2c2c] hover:bg-zinc-800/40"
-                        >
-                            Download CV
-                            <FiDownload aria-hidden="true" className="text-rose-500 h-4 w-4" />
-                        </motion.a>
+                        {showCv && (
+                            <motion.a
+                                href={CV_URL}
+                                download
+                                whileTap={{ scale: 0.9 }}
+                                className="flex items-center gap-2 px-5 py-2 bg-zinc-900/70 backdrop-blur-md border-zinc-800/50 justify-center text-sm border border-[#1f1f1f] text-white font-medium rounded-2xl hover:border-[#2c2c2c] hover:bg-zinc-800/40"
+                            >
+                                Download CV
+                                <FiDownload aria-hidden="true" className="text-rose-500 h-4 w-4" />
+                            </motion.a>
+                        )}
 
                         <motion.a
                             href="#home"

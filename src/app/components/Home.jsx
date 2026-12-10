@@ -9,7 +9,7 @@ export { socialLinks };
 // so the text is painted immediately and fully visible within ~300ms.
 const delay = (ms) => ({ animationDelay: `${ms}ms` });
 
-export default function Home() {
+export default function Home({ showCv = false }) {
     return (
         <section id="home" className="relative min-h-screen bg-gradient-to-b from-black via-zinc-950 to-black flex items-center justify-center px-5 sm:px-8 overflow-hidden mx-auto">
             <div className="z-10 max-w-6xl pt-28">
@@ -42,7 +42,7 @@ export default function Home() {
                 {/* Buttons */}
                 <div
                     style={delay(120)}
-                    className="animate-fade-up flex flex-col sm:flex-row justify-center gap-5 mb-6"
+                    className={`animate-fade-up flex flex-col sm:flex-row justify-center gap-5 ${showCv ? "mb-6" : "mb-12"}`}
                 >
                     <a
                         href="#contact"
@@ -59,16 +59,18 @@ export default function Home() {
                     </a>
                 </div>
 
-                <div style={delay(160)} className="animate-fade-up flex justify-center mb-12">
-                    <a
-                        href={CV_URL}
-                        download
-                        className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-medium text-zinc-300 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 rounded-lg"
-                    >
-                        <FiDownload aria-hidden="true" className="text-red-500" />
-                        Download CV
-                    </a>
-                </div>
+                {showCv && (
+                    <div style={delay(160)} className="animate-fade-up flex justify-center mb-12">
+                        <a
+                            href={CV_URL}
+                            download
+                            className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-medium text-zinc-300 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 rounded-lg"
+                        >
+                            <FiDownload aria-hidden="true" className="text-red-500" />
+                            Download CV
+                        </a>
+                    </div>
+                )}
 
                 <div className="flex flex-col items-center gap-10">
                     {/* Socials */}
