@@ -2,11 +2,34 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { FiArrowUpRight, FiMail, FiSend } from "react-icons/fi";
+import { FiAlertCircle, FiArrowUpRight, FiMail, FiSend } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
 
 const EMAIL = "erblinthaqi40@gmail.com";
 const INITIAL_FORM = { name: "", email: "", message: "" };
+const FIELD_ORDER = ["name", "email", "message"];
+
+function validateField(name, value) {
+  const trimmed = value.trim();
+  switch (name) {
+    case "name":
+      if (!trimmed) return "Please enter your name.";
+      if (trimmed.length < 2) return "Your name needs at least 2 characters.";
+      return "";
+    case "email":
+      if (!trimmed) return "Please enter your email address.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+        return "Please enter a valid email address, like you@example.com.";
+      }
+      return "";
+    case "message":
+      if (!trimmed) return "Please enter a message.";
+      if (trimmed.length < 10) return "Your message needs at least 10 characters.";
+      return "";
+    default:
+      return "";
+  }
+}
 
 export default function Contact() {
   const form = useRef(null);
@@ -16,6 +39,7 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [website, setWebsite] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     emailjs.init("D8iqse_Hvt9TS8Tcs");
@@ -24,29 +48,39 @@ export default function Contact() {
   function handleChange(event) {
     const { name, value } = event.target;
     setFormData((current) => ({ ...current, [name]: value }));
-    setErrors((current) => ({ ...current, [name]: "" }));
+    // Once a field shows an error, re-check it live so the message clears as soon as it's fixed.
+    setErrors((current) => (current[name] ? { ...current, [name]: validateField(name, value) } : current));
     setFeedback(null);
+  }
+
+  function handleBlur(event) {
+    const { name, value } = event.target;
+    // Don't nag about empty fields the user just tabbed through, until they try to submit.
+    if (!value.trim() && !submitted) return;
+    setErrors((current) => ({ ...current, [name]: validateField(name, value) }));
   }
 
   function validateForm() {
     const nextErrors = {};
-    if (formData.name.trim().length < 2) {
-      nextErrors.name = "Please enter your name (at least 2 characters).";
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      nextErrors.email = "Please enter a valid email address.";
-    }
-    if (formData.message.trim().length < 10) {
-      nextErrors.message = "Your message needs at least 10 characters.";
+    for (const name of FIELD_ORDER) {
+      const message = validateField(name, formData[name]);
+      if (message) nextErrors[name] = message;
     }
     setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+
+    const firstInvalid = FIELD_ORDER.find((name) => nextErrors[name]);
+    if (firstInvalid) {
+      form.current?.elements.namedItem(firstInvalid)?.focus();
+      return false;
+    }
+    return true;
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
     if (isSubmitting || !form.current) return;
     if (website) return;
+    setSubmitted(true);
     if (!validateForm()) return;
 
     setIsSubmitting(true);
@@ -59,6 +93,7 @@ export default function Contact() {
       );
       setFormData(INITIAL_FORM);
       setErrors({});
+      setSubmitted(false);
       setFeedback({ type: "success", text: "Message sent. Thanks for getting in touch!" });
     } catch (error) {
       console.error("EmailJS send failed:", error);
@@ -73,7 +108,7 @@ export default function Contact() {
 
   const fieldClass = (name) =>
     "w-full min-h-11 border-0 border-b bg-transparent px-0 py-3 text-base text-white " +
-    "placeholder:text-zinc-600 outline-none transition-colors duration-200 " +
+    "placeholder:text-zinc-400 outline-none transition-colors duration-200 " +
     "focus:border-red-500 focus-visible:border-red-500 " +
     (errors[name] ? "border-red-500" : "border-zinc-700 hover:border-zinc-500");
 
@@ -101,18 +136,22 @@ export default function Contact() {
 
             <a
               href={"mailto:" + EMAIL}
-              className="group mt-5 sm:mt-9 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900/70 px-4 py-3 text-sm font-medium text-zinc-100 transition-colors duration-200 hover:border-red-500/70 hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
+              className="group mt-5 sm:mt-9 inline-flex min-h-11 flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-zinc-700 bg-zinc-900/70 px-4 py-3 text-sm font-medium text-zinc-100 transition-colors duration-200 hover:border-red-500/70 hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
             >
               <FiMail aria-hidden="true" className="text-red-500" />
-              Get in touch with Gmail
+              <span>Email me</span>
+              <span className="font-normal text-zinc-400 break-all">{EMAIL}</span>
               <FiArrowUpRight aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none" />
             </a>
           </div>
 
           <div className="rounded-[22px] border border-zinc-900 bg-[#121212] px-5 py-8 sm:px-8 sm:py-10 lg:px-10">
-            <h3 className="mb-8 text-2xl font-semibold tracking-tight text-white">
+            <h3 className="text-2xl font-semibold tracking-tight text-white">
               Send a message
             </h3>
+            <p className="mb-8 mt-2 text-sm text-zinc-400">
+              All fields are required.
+            </p>
 
             <form ref={form} onSubmit={handleSubmit} noValidate className="space-y-7">
               <div className="absolute h-0 w-0 overflow-hidden" aria-hidden="true">
@@ -130,7 +169,7 @@ export default function Contact() {
 
               <div className="grid gap-7 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="contact-name" className="block text-sm font-medium text-zinc-300">Your name</label>
+                  <label htmlFor="contact-name" className="block text-sm font-medium text-zinc-300">Your name <span aria-hidden="true" className="text-red-500">*</span></label>
                   <input
                     id="contact-name"
                     name="name"
@@ -139,15 +178,17 @@ export default function Contact() {
                     placeholder="John Doe"
                     value={formData.name}
                     onChange={handleChange}
+                    onBlur={handleBlur}
+                    required
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? "contact-name-error" : undefined}
                     className={fieldClass("name")}
                   />
-                  {errors.name && <p id="contact-name-error" className="mt-2 text-sm text-red-400">{errors.name}</p>}
+                  <FieldError id="contact-name-error" message={errors.name} />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-email" className="block text-sm font-medium text-zinc-300">Email address</label>
+                  <label htmlFor="contact-email" className="block text-sm font-medium text-zinc-300">Email address <span aria-hidden="true" className="text-red-500">*</span></label>
                   <input
                     id="contact-email"
                     name="email"
@@ -156,16 +197,18 @@ export default function Contact() {
                     placeholder="you@example.com"
                     value={formData.email}
                     onChange={handleChange}
+                    onBlur={handleBlur}
+                    required
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? "contact-email-error" : undefined}
                     className={fieldClass("email")}
                   />
-                  {errors.email && <p id="contact-email-error" className="mt-2 text-sm text-red-400">{errors.email}</p>}
+                  <FieldError id="contact-email-error" message={errors.email} />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="block text-sm font-medium text-zinc-300">Your message</label>
+                <label htmlFor="contact-message" className="block text-sm font-medium text-zinc-300">Your message <span aria-hidden="true" className="text-red-500">*</span></label>
                 <textarea
                   id="contact-message"
                   name="message"
@@ -173,11 +216,14 @@ export default function Contact() {
                   placeholder="Tell me about your project..."
                   value={formData.message}
                   onChange={handleChange}
+                  onBlur={handleBlur}
+                  required
+                  minLength={10}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? "contact-message-error" : undefined}
                   className={fieldClass("message") + " resize-y"}
                 />
-                {errors.message && <p id="contact-message-error" className="mt-2 text-sm text-red-400">{errors.message}</p>}
+                <FieldError id="contact-message-error" message={errors.message} />
               </div>
 
               <button
@@ -209,5 +255,15 @@ export default function Contact() {
         </motion.div>
       </div>
     </section>
+  );
+}
+
+function FieldError({ id, message }) {
+  if (!message) return null;
+  return (
+    <p id={id} className="mt-2 flex items-start gap-1.5 text-sm text-red-400">
+      <FiAlertCircle aria-hidden="true" className="mt-0.5 shrink-0" />
+      <span>{message}</span>
+    </p>
   );
 }
