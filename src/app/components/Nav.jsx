@@ -2,16 +2,15 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { FiHome, FiTool, FiUser } from 'react-icons/fi';
+import { FiHome, FiUser } from 'react-icons/fi';
 import { MdMail } from 'react-icons/md';
 import { CgWorkAlt } from 'react-icons/cg';
 
 const navData = [
     { id: 1, name: 'Home', href: '#home', icon: <FiHome aria-hidden="true" /> },
     { id: 2, name: 'About', href: '#about', icon: <FiUser aria-hidden="true" /> },
-    { id: 3, name: 'Skills', href: '#skills', icon: <FiTool aria-hidden="true" /> },
-    { id: 4, name: 'Work', href: '#projects', icon: <CgWorkAlt aria-hidden="true" /> },
-    { id: 5, name: 'Contact', href: '#contact', icon: <MdMail aria-hidden="true" /> },
+    { id: 3, name: 'Work', href: '#projects', icon: <CgWorkAlt aria-hidden="true" /> },
+    { id: 4, name: 'Contact', href: '#contact', icon: <MdMail aria-hidden="true" /> },
 ];
 
 export default function Nav() {
