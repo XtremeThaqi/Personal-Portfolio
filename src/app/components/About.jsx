@@ -1,137 +1,117 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { FaCode, FaServer, FaDatabase, FaReact, FaPhp, FaLaravel } from 'react-icons/fa';
+import { FaReact, FaPhp, FaLaravel, FaPython, FaGitAlt, FaFigma, FaHtml5, FaJs } from 'react-icons/fa';
 import { RiNextjsFill, RiTailwindCssFill } from 'react-icons/ri';
 import { TbBrandFramerMotion } from 'react-icons/tb';
 import { SiMysql } from 'react-icons/si';
 
+// Each technology is listed once, grouped by where it's used.
+const stack = [
+    {
+        group: "Frontend",
+        items: [
+            { icon: <FaReact className="text-cyan-400" />, name: "React" },
+            { icon: <RiNextjsFill className="text-white" />, name: "Next.js" },
+            { icon: <RiTailwindCssFill className="text-teal-400" />, name: "Tailwind CSS" },
+            { icon: <FaJs className="text-[#F7DF1E]" />, name: "JavaScript" },
+            { icon: <FaHtml5 className="text-[#E34F26]" />, name: "HTML5" },
+            { icon: <TbBrandFramerMotion className="text-pink-500" />, name: "Framer Motion" },
+        ],
+    },
+    {
+        group: "Backend",
+        items: [
+            { icon: <FaPhp className="text-purple-400" />, name: "PHP" },
+            { icon: <FaLaravel className="text-rose-500" />, name: "Laravel" },
+            { icon: <SiMysql className="text-blue-400" />, name: "MySQL" },
+        ],
+    },
+    {
+        group: "Tools",
+        items: [
+            { icon: <FaGitAlt className="text-[#F1502F]" />, name: "Git" },
+            { icon: <FaFigma className="text-red-400" />, name: "Figma" },
+            { icon: <FaPython className="text-[#4B8BBE]" />, name: "Python" },
+        ],
+    },
+];
+
 export default function About() {
-    const skills = [
-        { icon: <FaReact className="text-2xl text-cyan-400" />, name: "React" },
-        { icon: <RiNextjsFill className="text-2xl text-white" />, name: "Next.js" },
-        { icon: <RiTailwindCssFill className="text-2xl text-teal-400" />, name: "Tailwind" },
-        { icon: <FaPhp className="text-2xl text-purple-500" />, name: "PHP" },
-        { icon: <FaLaravel className="text-2xl text-rose-500" />, name: "Laravel" },
-        { icon: <SiMysql className="text-2xl text-blue-400" />, name: "MySQL" },
-        { icon: <TbBrandFramerMotion className="text-2xl text-pink-500" />, name: "Framer Motion" },
-    ];
-
-    const expertise = [
-        {
-            icon: <FaCode className="text-4xl text-red-500" />,
-            title: "Frontend",
-            description: "React, Next.js, Tailwind",
-        },
-        {
-            icon: <FaServer className="text-4xl text-red-500" />,
-            title: "Backend",
-            description: "PHP, Laravel",
-            indent: true, // to apply ml-12 on this one
-        },
-        {
-            icon: <FaDatabase className="text-4xl text-red-500" />,
-            title: "Database",
-            description: "MySQL",
-        },
-    ];
-
     return (
-        <section className="min-h-screen bg-gradient-to-b from-zinc-950 via-black to-zinc-950 flex items-center justify-center py-32 px-5 sm:px-8" id="about">
-            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                {/* Content */}
-                <div className="space-y-8">
-                    <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        viewport={{ once: true }}
-                        className="space-y-2"
-                    >
-                        <h2 className="text-5xl font-bold text-gray-200">
-                            About Me
-                        </h2>
-                        <div className="flex items-center gap-4">
-                            <div className="w-16 h-1 bg-red-500 rounded-full"></div>
-                            <h3 className="text-xl text-zinc-300">
-                                Full-Stack Developer
-                            </h3>
-                        </div>
-                    </motion.div>
+        <section className="bg-gradient-to-b from-black via-zinc-950 to-black px-5 py-16 sm:px-8 lg:py-24" id="about">
+            <div className="mx-auto max-w-6xl">
+                <motion.h2
+                    initial={{ opacity: 0, y: -20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    viewport={{ once: true }}
+                    className="text-4xl sm:text-5xl font-bold tracking-tight text-white"
+                >
+                    About Me
+                </motion.h2>
 
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="space-y-6"
-                    >
-                        <p className="text-lg text-zinc-300 leading-relaxed">
-                            Hi there! I&apos;m <span className="font-bold">Erblin Thaqi</span>, a passionate full-stack developer from Kosovo.
-                            I specialize in building modern web applications with React, Next.js, and PHP/Laravel.
-                        </p>
-                        <p className="text-lg text-zinc-300 leading-relaxed">
-                            What I enjoy most about development is seeing an idea turn into something real. I like experimenting with different approaches, solving problems, and improving my work as I learn.
-                        </p>
-                        <div className="flex flex-wrap gap-4 mt-6">
-                            {skills.map((skill, index) => (
-                                <motion.div
-                                    key={index}
-                                    whileHover={{ y: -5 }}
-                                    viewport={{ once: true }}
-                                    className="select-none cursor-default flex items-center gap-2 px-4 py-2 bg-zinc-900/70 backdrop-blur-md border border-zinc-800/50 rounded-lg"
-                                >
-                                    {skill.icon}
-                                    <span className="text-zinc-200">{skill.name}</span>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        transition={{ delay: 0.4 }}
-                        viewport={{ once: true }}
-                        className="pt-8"
-                    >
-                        <motion.a
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            href="#contact"
-                            viewport={{ once: true }}
-                            className="px-10 py-5 border border-[#1f1f1f] text-center text-white font-medium rounded-2xl text-lg transition-all duration-300 ease-in-out bg-[#141414] hover:border-[#2c2c2c] hover:bg-zinc-800/40"
-                        >
-                            Contact Me
-                        </motion.a>
-                    </motion.div>
-                </div>
-
-                {/* Right Column - Visual Elements */}
                 <motion.div
-                    className="hidden lg:flex flex-col gap-8"
-                    initial={{ opacity: 0, x: 50 }}
+                    initial={{ opacity: 0, x: -50 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                    className="mt-8 max-w-3xl space-y-5"
                 >
-                    {/* Full-Stack Visualization */}
-                    <div className="space-y-12">
-                        {expertise.map((item, index) => (
-                            <div
-                                key={index}
-                                className={`flex items-center gap-6 ${item.indent ? "ml-12" : ""}`}
-                            >
-                                <div className="p-4 bg-zinc-900/70 backdrop-blur-md border border-zinc-800/50 rounded-xl shadow-lg">
-                                    {item.icon}
-                                </div>
-                                <div className="select-none cursor-default">
-                                    <h4 className="text-xl text-white font-medium">{item.title}</h4>
-                                    <p className="text-zinc-400">{item.description}</p>
-                                </div>
+                    <p className="text-lg text-zinc-300 leading-relaxed">
+                        I&apos;m a full-stack developer from Kosovo. I build websites and web apps for restaurants and small
+                        businesses — the design, the front end, and the backend that runs it, using React, Next.js and Laravel.
+                    </p>
+                    <p className="text-lg text-zinc-300 leading-relaxed">
+                        I like taking a project from a rough idea to something real people use, and I care about the details
+                        that make it feel fast and easy.
+                    </p>
+                </motion.div>
+
+                {/* Stack */}
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: 0.1 }}
+                    className="mt-8 rounded-2xl border border-zinc-800/70 bg-zinc-900/40 p-6 lg:p-8"
+                >
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">Stack</h3>
+                    <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-8 lg:grid-cols-[3fr_2fr_2fr] xl:grid-cols-3">
+                        {stack.map(({ group, items }) => (
+                            <div key={group}>
+                                <h4 className="text-sm font-medium text-zinc-400 lg:text-base">{group}</h4>
+                                <ul className="mt-3 flex flex-wrap gap-2 lg:mt-4 lg:gap-2.5">
+                                    {items.map((item) => (
+                                        <li
+                                            key={item.name}
+                                            className="select-none inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-sm text-zinc-200 lg:gap-2.5 lg:rounded-xl lg:px-4 lg:py-2 lg:text-base"
+                                        >
+                                            <span aria-hidden="true" className="text-base lg:text-xl">{item.icon}</span>
+                                            {item.name}
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
                         ))}
                     </div>
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    transition={{ delay: 0.2 }}
+                    viewport={{ once: true }}
+                    className="mt-8"
+                >
+                    <motion.a
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        href="#contact"
+                        className="inline-block px-10 py-4 border border-[#1f1f1f] text-center text-white font-medium rounded-2xl transition-all duration-300 ease-in-out bg-[#141414] hover:border-[#2c2c2c] hover:bg-zinc-800/40"
+                    >
+                        Contact Me
+                    </motion.a>
                 </motion.div>
             </div>
         </section>
