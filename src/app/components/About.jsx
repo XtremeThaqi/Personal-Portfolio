@@ -77,17 +77,17 @@ export default function About() {
                     className="mt-8 rounded-2xl border border-zinc-800/70 bg-zinc-900/40 p-6 lg:p-8"
                 >
                     <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">Stack</h3>
-                    <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-8">
+                    <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-8 lg:grid-cols-[3fr_2fr_2fr] xl:grid-cols-3">
                         {stack.map(({ group, items }) => (
                             <div key={group}>
-                                <h4 className="text-sm font-medium text-zinc-400">{group}</h4>
-                                <ul className="mt-3 flex flex-wrap gap-2">
+                                <h4 className="text-sm font-medium text-zinc-400 lg:text-base">{group}</h4>
+                                <ul className="mt-3 flex flex-wrap gap-2 lg:mt-4 lg:gap-2.5">
                                     {items.map((item) => (
                                         <li
                                             key={item.name}
-                                            className="select-none inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-sm text-zinc-200"
+                                            className="select-none inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-sm text-zinc-200 lg:gap-2.5 lg:rounded-xl lg:px-4 lg:py-2 lg:text-base"
                                         >
-                                            <span aria-hidden="true" className="text-base">{item.icon}</span>
+                                            <span aria-hidden="true" className="text-base lg:text-xl">{item.icon}</span>
                                             {item.name}
                                         </li>
                                     ))}

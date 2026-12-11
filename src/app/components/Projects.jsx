@@ -14,10 +14,20 @@ const IMAGE_SIZES =
 function projectLinks(project) {
   const links = [];
   if (project.liveUrl) {
-    links.push({ label: "Live site", href: project.liveUrl, icon: <FiArrowUpRight aria-hidden="true" /> });
+    links.push({
+      label: "Live site",
+      ariaLabel: `${project.title} live site (opens in a new tab)`,
+      href: project.liveUrl,
+      icon: <FiArrowUpRight aria-hidden="true" />,
+    });
   }
   if (project.codeUrl) {
-    links.push({ label: "Code", href: project.codeUrl, icon: <FiGithub aria-hidden="true" /> });
+    links.push({
+      label: "Code",
+      ariaLabel: `${project.title} source code on GitHub (opens in a new tab)`,
+      href: project.codeUrl,
+      icon: <FiGithub aria-hidden="true" />,
+    });
   }
   return links;
 }
@@ -125,7 +135,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         whileTap={{ scale: 0.95 }}
-                        aria-label={`${project.title}: ${link.label} (opens in a new tab)`}
+                        aria-label={link.ariaLabel}
                         className={`${buttonBase} ${i === 0 ? buttonPrimary : buttonSecondary}`}
                       >
                         {link.label}

@@ -22,22 +22,10 @@ export default function Home({ showCv = false }) {
     const stack = projects.slice(0, stackLayout.length).reverse();
 
     return (
-        <section id="home" className="relative flex items-center overflow-hidden bg-gradient-to-b from-black via-zinc-950 to-black px-5 pt-32 pb-16 sm:px-8 lg:min-h-screen">
+        <section id="home" className="relative flex items-center overflow-hidden bg-gradient-to-b from-black via-zinc-950 to-black px-5 pt-[8.25rem] pb-16 sm:px-8 lg:min-h-screen">
             <div className="z-10 mx-auto grid w-full max-w-6xl items-center gap-x-8 gap-y-16 lg:grid-cols-12">
                 <div className="lg:col-span-7">
-                    {/* Status */}
-                    <p
-                        style={delay(0)}
-                        className="animate-fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-3 py-1.5 text-sm font-medium text-zinc-300"
-                    >
-                        <span className="relative flex size-2" aria-hidden="true">
-                            <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
-                            <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-                        </span>
-                        Available for freelance work
-                    </p>
-
-                    <h1 style={delay(40)} className="animate-fade-up">
+                    <h1 style={delay(0)} className="animate-fade-up">
                         <span className="block text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none text-white">
                             Erblin Thaqi
                         </span>
@@ -51,7 +39,7 @@ export default function Home({ showCv = false }) {
 
                     {/* Buttons */}
                     <div
-                        style={delay(100)}
+                        style={delay(60)}
                         className="animate-fade-up mt-8 flex flex-col sm:flex-row gap-4"
                     >
                         <a
@@ -70,7 +58,7 @@ export default function Home({ showCv = false }) {
                     </div>
 
                     {showCv && (
-                        <div style={delay(140)} className="animate-fade-up mt-4">
+                        <div style={delay(100)} className="animate-fade-up mt-4">
                             <a
                                 href={CV_URL}
                                 download
@@ -83,7 +71,7 @@ export default function Home({ showCv = false }) {
                     )}
 
                     {/* Socials */}
-                    <div style={delay(180)} className="animate-fade-up mt-8 flex gap-4">
+                    <div style={delay(140)} className="animate-fade-up mt-8 flex gap-4">
                         {socialLinks.map((social) => (
                             <a
                                 key={social.label}
