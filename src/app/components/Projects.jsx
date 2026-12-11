@@ -3,120 +3,152 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import img1 from "./images/blini-preview.webp"; // BLINI Restaurant App
-import img2 from "./images/img2.jpg"; // TaskFlow Python Task Manager
-import img4 from "./images/img4.jpg"; // TechBit News Portal
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
+import { projects } from "./projectsData";
+
+// The screenshot takes 3 of 5 columns (60%) of the max-w-6xl row on desktop, minus the
+// frame padding; full width below.
+const IMAGE_SIZES =
+  "(min-width: 1216px) 648px, (min-width: 1024px) calc(60vw - 80px), calc(100vw - 56px)";
+
+function projectLinks(project) {
+  const links = [];
+  if (project.liveUrl) {
+    links.push({
+      label: "Live site",
+      ariaLabel: `${project.title} live site (opens in a new tab)`,
+      href: project.liveUrl,
+      icon: <FiArrowUpRight aria-hidden="true" />,
+    });
+  }
+  if (project.codeUrl) {
+    links.push({
+      label: "Code",
+      ariaLabel: `${project.title} source code on GitHub (opens in a new tab)`,
+      href: project.codeUrl,
+      icon: <FiGithub aria-hidden="true" />,
+    });
+  }
+  return links;
+}
+
+const buttonBase =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold " +
+  "transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " +
+  "focus-visible:outline-red-500";
+const buttonPrimary = "bg-red-600 text-white hover:bg-red-500";
+const buttonSecondary = "border border-[#2c2c2c] bg-[#1c1c1c] text-stone-200 hover:border-red-500/70 hover:bg-[#1f1f1f]";
 
 export default function Projects() {
-  const projects = [
-    {
-      title: "BLINI Restaurant",
-      image: img1,
-      technologies: ["Next.js", "Framer Motion", "TailwindCSS"],
-      link: "https://blini.netlify.app",
-    },
-    {
-      title: "TaskFlow",
-      image: img2,
-      technologies: ["Python", "Tkinter"],
-      link: "https://github.com/XtremeThaqi/taskflow/tree/main",
-    },
-    {
-      title: "TechInsights",
-      image: img4,
-      technologies: ["HTML", "JavaScript", "TailwindCSS"],
-      link: "https://erblinthaqi-tech.netlify.app",
-    },
-  ];
-
   return (
     <section
       id="projects"
-      className="relative min-h-screen bg-[#0a0a0a] py-32 px-5 sm:px-8 overflow-hidden"
+      aria-labelledby="projects-heading"
+      className="relative overflow-hidden bg-gradient-to-b from-black via-zinc-950 to-black px-5 py-16 sm:px-8 lg:py-24"
     >
-      <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <motion.h2
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-            className="text-3xl min-[430px]:text-4xl md:text-5xl font-bold text-start tracking-wide text-stone-200"
-          >
-            My portfolio
-          </motion.h2>
-        </div>
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <motion.h2
+          id="projects-heading"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-4xl sm:text-5xl font-bold tracking-tight text-white"
+        >
+          Selected work
+        </motion.h2>
 
-        {/* Projects Grid */}
-        <div className="grid lg:grid-cols-2 gap-5">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, delay: index * 0.15 }}
-              className="bg-[#151515] rounded-xl overflow-hidden"
-            >
-              <div className="group rounded-xl p-4 sm:p-8 space-y-8">
-                <div className="relative rounded-xl overflow-hidden aspect-[4/3] border border-zinc-800/80">
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="cursor-pointer">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity">
-                    </div>
+        <ol className="mt-8 divide-y divide-zinc-900">
+          {projects.map((project, index) => {
+            const links = projectLinks(project);
+            const imageRight = index % 2 === 1;
+            const number = String(index + 1).padStart(2, "0");
+
+            return (
+              <motion.li
+                key={project.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5 }}
+                className="grid items-center gap-8 py-12 first:pt-0 last:pb-0 lg:grid-cols-5 lg:gap-12 lg:py-16"
+              >
+                {/* Screenshot (60% of the row on desktop) */}
+                <div className={`group lg:col-span-3 ${imageRight ? "lg:order-2" : ""}`}>
+                  {/* Duplicate of the primary button for pointer users; hidden from keyboard/AT. */}
+                  <a
+                    href={links[0]?.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="block rounded-3xl border border-zinc-800 bg-[#0a0a0a] p-2 sm:p-3"
+                  >
+                    <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-[#151515]">
+                      <Image
+                        src={project.image}
+                        alt={`Screenshot of ${project.title}`}
+                        fill
+                        sizes={IMAGE_SIZES}
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      />
+                    </span>
                   </a>
                 </div>
-              </div>
 
-              {/* Text below */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-end px-5 sm:px-10 pb-8 gap-5 justify-between">
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-semibold text-white">
-                    {project.title}
-                  </h3>
+                {/* Text */}
+                <div className={`lg:col-span-2 ${imageRight ? "lg:order-1" : ""}`}>
+                  <div>
+                    <p aria-hidden="true" className="text-5xl sm:text-6xl font-bold leading-none tracking-tight text-zinc-700">
+                      {number}
+                    </p>
+                    <h3 className="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+                      {project.title}
+                    </h3>
+                    <p className="mt-3 max-w-prose text-base leading-relaxed text-zinc-400">
+                      {project.description}
+                    </p>
+                    <p className="mt-3 text-sm text-zinc-300">
+                      <span className="mr-2 text-xs font-semibold uppercase tracking-widest text-zinc-500">My role</span>
+                      {project.role}
+                    </p>
+                  </div>
 
-                  {/* Tech badges */}
-                  <div className="flex flex-wrap justify-start gap-2 pt-4">
-                    {project.technologies.map((tech, i) => (
-                      <span
-                        key={i}
-                        className="px-4 py-2 text-[13px] font-medium bg-[#1c1c1c] border border-[#2c2c2c] text-stone-200 hover:bg-[#1f1f1f] rounded-lg cursor-default transition-colors duration-300"
+                  {/* Tech tags */}
+                  <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
+                    {project.technologies.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-sm text-zinc-200"
                       >
                         {tech}
-                      </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Links */}
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    {links.map((link, i) => (
+                      <motion.a
+                        key={link.label}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileTap={{ scale: 0.95 }}
+                        aria-label={link.ariaLabel}
+                        className={`${buttonBase} ${i === 0 ? buttonPrimary : buttonSecondary}`}
+                      >
+                        {link.label}
+                        {link.icon}
+                      </motion.a>
                     ))}
                   </div>
                 </div>
-                <motion.a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileTap={{ scale: 0.95 }}
-                  className="p-3 flex items-center justify-center bg-blue-600 hover:bg-blue-700 rounded-xl transition-all duration-300"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="lucide lucide-move-up-right size-5 sm:size-8 text-dark-200 cz-color-1710618 cz-color-15460325"><path d="M13 5H19V11" className="cz-color-1710618 cz-color-15460325"></path><path d="M19 5L5 19" className="cz-color-1710618 cz-color-15460325"></path></svg>
-                </motion.a>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div >
-    </section >
+              </motion.li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
   );
 }
