@@ -6,6 +6,7 @@ import { FiAlertCircle, FiArrowUpRight, FiMail, FiSend } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
 
 const EMAIL = "erblinthaqi40@gmail.com";
+const [EMAIL_LOCAL, EMAIL_DOMAIN] = EMAIL.split("@");
 const INITIAL_FORM = { name: "", email: "", message: "" };
 const FIELD_ORDER = ["name", "email", "message"];
 
@@ -135,12 +136,26 @@ export default function Contact() {
 
             <a
               href={"mailto:" + EMAIL}
-              className="group mt-8 inline-flex min-h-11 flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-zinc-700 bg-zinc-900/70 px-4 py-3 text-sm font-medium text-zinc-100 transition-colors duration-200 hover:border-red-500/70 hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
+              className="group mt-8 inline-flex min-h-11 max-w-full items-start gap-2 rounded-xl border border-zinc-700 bg-zinc-900/70 px-4 py-3 text-left text-sm font-medium text-zinc-100 transition-colors duration-200 hover:border-red-500/70 hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500"
             >
-              <FiMail aria-hidden="true" className="text-red-500" />
-              <span>Email me</span>
-              <span className="font-normal text-zinc-400 break-all">{EMAIL}</span>
-              <FiArrowUpRight aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+              {/* h-5 matches the text-sm line height, so the icon lines up with the first line */}
+              <span aria-hidden="true" className="flex h-5 shrink-0 items-center text-red-500">
+                <FiMail />
+              </span>
+              {/* "Email me" and the address share a line where they fit; otherwise the address
+                  moves to a second line under "Email me", always keeping the arrow beside it. */}
+              <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                <span>Email me</span>
+                {/* If even the address can't fit (very narrow screens), it may only break after
+                    the "@", and the arrow is glued to the domain so it never ends up alone. */}
+                <span className="min-w-0 font-normal text-zinc-400">
+                  {EMAIL_LOCAL}@<wbr />
+                  <span className="whitespace-nowrap">
+                    {EMAIL_DOMAIN}
+                    <FiArrowUpRight aria-hidden="true" className="ml-2 inline-block align-middle text-zinc-100 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+                  </span>
+                </span>
+              </span>
             </a>
           </div>
 
