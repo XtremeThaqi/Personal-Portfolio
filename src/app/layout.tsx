@@ -15,7 +15,7 @@ const siteUrl =
 const title = "Erblin Thaqi";
 const socialTitle = "Erblin Thaqi — Full-Stack Developer";
 const description =
-  "Erblin Thaqi is a full-stack developer from Kosovo building fast, modern web applications with React, Next.js and Laravel — from pixel-perfect interfaces to solid backends.";
+  "Erblin Thaqi is a full-stack developer from Kosovo who builds web apps for restaurants and small businesses — from design to database — with React, Next.js and Laravel.";
 
 const ogImage = {
   url: "/og-image.png",
