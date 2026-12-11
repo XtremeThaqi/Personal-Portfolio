@@ -74,7 +74,7 @@ export default function Nav() {
         >
             <div className="flex justify-center pointer-events-auto">
                 {/* Main container */}
-                <div className="relative flex items-center justify-center p-1 md:px-10 md:py-4 lg:px-12 border-[#2c2c2c] bg-zinc-900/70 backdrop-blur-md border rounded-2xl w-full max-w-xs md:w-auto md:max-w-5xl mx-auto overflow-hidden">
+                <div className="relative flex items-center justify-center p-1.5 md:px-10 md:py-[18px] lg:px-12 lg:py-4 border-[#2c2c2c] bg-zinc-900/70 backdrop-blur-md border rounded-2xl w-full max-w-xs md:w-auto md:max-w-5xl mx-auto overflow-hidden">
                     {/* Desktop nav links */}
                     <div className="hidden md:flex items-center gap-10 lg:gap-14">
                         {navData.map((item) => (
@@ -114,7 +114,7 @@ export default function Nav() {
                                     aria-current={isActive ? 'location' : undefined}
                                     whileTap={{ scale: 0.9 }}
                                     draggable="false"
-                                    className={`relative flex h-12 flex-1 items-center justify-center rounded-xl text-xl transition-colors ${isActive ? 'text-white bg-white/10' : 'text-zinc-400 hover:text-white'}`}
+                                    className={`relative flex h-12 flex-1 items-center justify-center rounded-xl text-2xl transition-colors ${isActive ? 'text-white bg-white/10' : 'text-zinc-400 hover:text-white'}`}
                                 >
                                     {item.icon}
                                     <span
