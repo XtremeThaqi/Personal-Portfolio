@@ -1,0 +1,8 @@
+# Page responses get their security headers from next.config.mjs (Netlify serves pages
+# through the Next.js runtime, where these rules don't apply). This rule covers the static
+# files Netlify serves straight from its CDN (/_next/static, public/), which next.config
+# headers don't reach.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
