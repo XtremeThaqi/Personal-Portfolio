@@ -3,8 +3,8 @@
 import { motion } from 'framer-motion';
 import { FaReact, FaPhp, FaLaravel, FaPython, FaGitAlt, FaFigma, FaHtml5, FaJs } from 'react-icons/fa';
 import { RiNextjsFill, RiTailwindCssFill } from 'react-icons/ri';
-import { TbBrandFramerMotion } from 'react-icons/tb';
-import { SiMysql } from 'react-icons/si';
+import { TbBrandFramerMotion, TbMasksTheater } from 'react-icons/tb';
+import { SiMysql, SiSupabase, SiPostgresql } from 'react-icons/si';
 
 // Each technology is listed once, grouped by where it's used.
 const stack = [
@@ -25,6 +25,8 @@ const stack = [
             { icon: <FaPhp className="text-purple-400" />, name: "PHP" },
             { icon: <FaLaravel className="text-rose-500" />, name: "Laravel" },
             { icon: <SiMysql className="text-blue-400" />, name: "MySQL" },
+            { icon: <SiSupabase className="text-[#3ECF8E]" />, name: "Supabase" },
+            { icon: <SiPostgresql className="text-[#699ECA]" />, name: "PostgreSQL" },
         ],
     },
     {
@@ -32,6 +34,7 @@ const stack = [
         items: [
             { icon: <FaGitAlt className="text-[#F1502F]" />, name: "Git" },
             { icon: <FaFigma className="text-red-400" />, name: "Figma" },
+            { icon: <TbMasksTheater className="text-[#2EAD33]" />, name: "Playwright" },
             { icon: <FaPython className="text-[#4B8BBE]" />, name: "Python" },
         ],
     },
