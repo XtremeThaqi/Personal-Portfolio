@@ -1,5 +1,5 @@
 import bliniImage from "./images/blini-preview.webp"; // BLINI Restaurant App
-import devtrackImage from "./images/devtrack-preview.webp"; // DevTrack project tracker
+import devtrackImage from "./images/devtrack-preview.webp"; // DevTrack project tracker (laptop mockup, built by scripts/build-devtrack-mockup.mjs)
 import techInsightsImage from "./images/img4.jpg"; // TechInsights News Portal
 
 // Shared by the Projects section and the hero's screenshot stack.
@@ -20,8 +20,6 @@ export const projects = [
             "A project tracker for developers with a task board, milestones, development notes, docs and Markdown reports. Built on Supabase Auth and Postgres with row-level security, tested with Playwright, and a shared demo that resets itself every hour.",
         role: "Solo project — design, full-stack development and testing",
         image: devtrackImage,
-        // A full-width app screenshot: show all of it instead of cropping to the 4:3 frame.
-        imageFit: "contain",
         technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Playwright"],
         liveUrl: "https://devtrack-erblin.vercel.app/login",
         liveLabel: "Live demo",
