@@ -1,5 +1,5 @@
 import bliniImage from "./images/blini-preview.webp"; // BLINI Restaurant App
-import taskflowImage from "./images/img2.jpg"; // TaskFlow Python Task Manager
+import devtrackImage from "./images/devtrack-preview.webp"; // DevTrack project tracker
 import techInsightsImage from "./images/img4.jpg"; // TechInsights News Portal
 
 // Shared by the Projects section and the hero's screenshot stack.
@@ -15,13 +15,17 @@ export const projects = [
         codeUrl: "https://github.com/XtremeThaqi/Restaurant-App",
     },
     {
-        title: "TaskFlow",
+        title: "DevTrack",
         description:
-            "A lightweight Windows to-do app built with Python and Tkinter. Add tasks with Enter, mark them done so they drop to the bottom, and delete them. It ships as a single .exe you just double-click.",
-        role: "Solo project — design and development",
-        image: taskflowImage,
-        technologies: ["Python", "Tkinter"],
-        codeUrl: "https://github.com/XtremeThaqi/taskflow",
+            "A project tracker for developers with a task board, milestones, development notes, docs and Markdown reports. Built on Supabase Auth and Postgres with row-level security, tested with Playwright, and a shared demo that resets itself every hour.",
+        role: "Solo project — design, full-stack development and testing",
+        image: devtrackImage,
+        // A full-width app screenshot: show all of it instead of cropping to the 4:3 frame.
+        imageFit: "contain",
+        technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Playwright"],
+        liveUrl: "https://devtrack-erblin.vercel.app/login",
+        liveLabel: "Live demo",
+        codeUrl: "https://github.com/XtremeThaqi/DevTrack",
     },
     {
         title: "TechInsights",
