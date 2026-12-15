@@ -91,7 +91,7 @@ export default function Projects() {
                         alt={`Screenshot of ${project.title}`}
                         fill
                         sizes={IMAGE_SIZES}
-                        className={`${project.imageFit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                       />
                     </span>
                   </a>
