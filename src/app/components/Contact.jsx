@@ -167,7 +167,7 @@ export default function Contact() {
               All fields are required.
             </p>
 
-            <form ref={form} onSubmit={handleSubmit} noValidate className="mt-8 space-y-6">
+            <form ref={form} method="post" onSubmit={handleSubmit} noValidate className="mt-8 space-y-6">
               <div className="absolute h-0 w-0 overflow-hidden" aria-hidden="true">
                 <label htmlFor="contact-website">Leave this field blank</label>
                 <input
