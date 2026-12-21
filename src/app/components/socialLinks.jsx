@@ -2,6 +2,7 @@ import { FaGithub, FaLinkedinIn, FaInstagram } from "react-icons/fa";
 import { RiTwitterXFill } from "react-icons/ri";
 
 export const CV_URL = "/cv.pdf";
+export const CV_FILENAME = "Erblin_Thaqi_CV.pdf";
 
 export const socialLinks = [
     { label: "GitHub", icon: <FaGithub aria-hidden="true" />, href: "https://github.com/XtremeThaqi" },

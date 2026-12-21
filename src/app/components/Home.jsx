@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { FiDownload } from "react-icons/fi";
-import { socialLinks, socialAriaLabel, CV_URL } from "./socialLinks";
+import { socialLinks, socialAriaLabel, CV_URL, CV_FILENAME } from "./socialLinks";
 import { projects } from "./projectsData";
 
 // Hero renders on the server and uses a short CSS entrance animation (no JS needed),
@@ -59,10 +59,10 @@ export default function Home({ showCv = false }) {
                         <div style={delay(100)} className="animate-fade-up mt-4">
                             <a
                                 href={CV_URL}
-                                download
-                                className="-ml-3 inline-flex min-h-11 items-center gap-2 px-3 text-sm font-medium text-zinc-300 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 rounded-lg"
+                                download={CV_FILENAME}
+                                className="-ml-3 inline-flex min-h-12 items-center gap-2 px-3 text-base font-semibold text-white underline decoration-red-500 decoration-2 underline-offset-4 transition-colors hover:text-red-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 rounded-lg"
                             >
-                                <FiDownload aria-hidden="true" className="text-red-500" />
+                                <FiDownload aria-hidden="true" className="h-5 w-5 text-red-500" />
                                 Download CV
                             </a>
                         </div>
