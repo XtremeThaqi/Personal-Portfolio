@@ -47,26 +47,17 @@ export default function Home({ showCv = false }) {
                             Let&apos;s Talk →
                         </a>
 
-                        <a
-                            href="#projects"
-                            className="px-10 py-4 border border-[#1f1f1f] text-white font-medium rounded-2xl transition-all duration-300 ease-in-out bg-[#141414] hover:border-[#2c2c2c] hover:bg-zinc-800/40 text-center"
-                        >
-                            View My Work
-                        </a>
-                    </div>
-
-                    {showCv && (
-                        <div style={delay(100)} className="animate-fade-up mt-4">
+                        {showCv && (
                             <a
                                 href={CV_URL}
                                 download={CV_FILENAME}
-                                className="-ml-3 inline-flex min-h-12 items-center gap-2 px-3 text-base font-semibold text-white underline decoration-red-500 decoration-2 underline-offset-4 transition-colors hover:text-red-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 rounded-lg"
+                                className="px-10 py-4 border border-[#1f1f1f] text-white font-medium rounded-2xl flex items-center justify-center gap-2 transition-all duration-300 ease-in-out bg-[#141414] hover:border-[#2c2c2c] hover:bg-zinc-800/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
                             >
-                                <FiDownload aria-hidden="true" className="h-5 w-5 text-red-500" />
+                                <FiDownload aria-hidden="true" className="text-red-500" />
                                 Download CV
                             </a>
-                        </div>
-                    )}
+                        )}
+                    </div>
 
                     {/* Socials */}
                     <div style={delay(140)} className="animate-fade-up mt-8 flex gap-4">
