@@ -160,12 +160,9 @@ export default function Contact() {
           </div>
 
           <div className="rounded-2xl border border-zinc-900 bg-[#121212] p-6 lg:col-span-7 lg:p-8">
-            <h3 className="text-2xl font-semibold tracking-tight text-white">
-              Send a message
+            <h3 className="text-4xl sm:text-5xl font-bold tracking-tight text-white">
+              Send me a message
             </h3>
-            <p className="mt-3 text-sm text-zinc-400">
-              All fields are required.
-            </p>
 
             <form ref={form} method="post" onSubmit={handleSubmit} noValidate className="mt-8 space-y-6">
               <div className="absolute h-0 w-0 overflow-hidden" aria-hidden="true">

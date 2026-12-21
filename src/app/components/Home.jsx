@@ -29,11 +29,9 @@ export default function Home({ showCv = false }) {
                         <span className="block text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none text-white">
                             Erblin Thaqi
                         </span>
-                        {/* TODO(Erblin): edit this headline — keep it a specific statement of what you do. */}
                         <span className="mt-4 block max-w-2xl text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight text-zinc-200">
-                            I build web apps for{" "}
-                            <span className="text-red-500">restaurants and small businesses</span>
-                            {" "}— from design to database.
+                            I build web apps, the interface and{" "}
+                            <span className="text-red-500">everything behind it</span>.
                         </span>
                     </h1>
 

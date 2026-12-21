@@ -12,16 +12,16 @@ const PRODUCTION_URL = "https://erblinthaqi.netlify.app";
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || PRODUCTION_URL;
 
-const title = "Erblin Thaqi";
-const socialTitle = "Erblin Thaqi — Full-Stack Developer";
+const siteName = "Erblin Thaqi";
+const title = "Erblin Thaqi | Full-Stack Developer";
 const description =
-  "Erblin Thaqi is a full-stack developer from Kosovo who builds web apps for restaurants and small businesses — from design to database — with React, Next.js and Laravel.";
+  "Erblin Thaqi is a full-stack developer from Kosovo who builds web apps, the interface and everything behind it, using React, Next.js and Laravel.";
 
 const ogImage = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Erblin Thaqi — Full-Stack Developer. Web apps for restaurants and small businesses.",
+  alt: "Erblin Thaqi | Full-Stack Developer. Web apps for restaurants and small businesses.",
 };
 
 export const metadata: Metadata = {
@@ -31,15 +31,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: title,
-    title: socialTitle,
+    siteName,
+    title,
     description,
     locale: "en_US",
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: socialTitle,
+    title,
     description,
     images: [ogImage],
   },

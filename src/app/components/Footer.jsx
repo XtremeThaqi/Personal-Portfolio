@@ -25,7 +25,7 @@ export default function Footer({ showCv = false }) {
                             Erblin Thaqi
                         </h2>
                         <p className="mt-2 text-sm sm:text-base text-zinc-500 font-light">
-                            Full-Stack Developer • Web apps for restaurants and small businesses
+                            Full-Stack Developer
                         </p>
                     </motion.div>
 

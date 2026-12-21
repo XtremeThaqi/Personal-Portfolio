@@ -27,6 +27,7 @@ const stack = [
             { icon: <SiMysql className="text-blue-400" />, name: "MySQL" },
             { icon: <SiSupabase className="text-[#3ECF8E]" />, name: "Supabase" },
             { icon: <SiPostgresql className="text-[#699ECA]" />, name: "PostgreSQL" },
+            { icon: <FaPython className="text-[#4B8BBE]" />, name: "Python" },
         ],
     },
     {
@@ -35,7 +36,6 @@ const stack = [
             { icon: <FaGitAlt className="text-[#F1502F]" />, name: "Git" },
             { icon: <FaFigma className="text-red-400" />, name: "Figma" },
             { icon: <TbMasksTheater className="text-[#2EAD33]" />, name: "Playwright" },
-            { icon: <FaPython className="text-[#4B8BBE]" />, name: "Python" },
         ],
     },
 ];
@@ -62,8 +62,8 @@ export default function About() {
                     className="mt-8 max-w-3xl space-y-5"
                 >
                     <p className="text-lg text-zinc-300 leading-relaxed">
-                        I&apos;m a full-stack developer from Kosovo. I build websites and web apps for restaurants and small
-                        businesses — the design, the front end, and the backend that runs it, using React, Next.js and Laravel.
+                        I&apos;m a full-stack developer from Kosovo. I build websites and web apps from start to finish: the
+                        design, the front end, and the backend that runs it, using React, Next.js and Laravel.
                     </p>
                     <p className="text-lg text-zinc-300 leading-relaxed">
                         I like taking a project from a rough idea to something real people use, and I care about the details
@@ -98,23 +98,6 @@ export default function About() {
                             </div>
                         ))}
                     </div>
-                </motion.div>
-
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ delay: 0.2 }}
-                    viewport={{ once: true }}
-                    className="mt-8"
-                >
-                    <motion.a
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        href="#contact"
-                        className="inline-block px-10 py-4 border border-[#1f1f1f] text-center text-white font-medium rounded-2xl transition-all duration-300 ease-in-out bg-[#141414] hover:border-[#2c2c2c] hover:bg-zinc-800/40"
-                    >
-                        Contact Me
-                    </motion.a>
                 </motion.div>
             </div>
         </section>

@@ -98,25 +98,25 @@ export default function Projects() {
                 </div>
 
                 {/* Text */}
-                <div className={`lg:col-span-2 ${imageRight ? "lg:order-1" : ""}`}>
-                  <div>
-                    <p aria-hidden="true" className="text-5xl sm:text-6xl font-bold leading-none tracking-tight text-zinc-700">
+                <div className={`relative lg:col-span-2 ${imageRight ? "lg:order-1" : ""}`}>
+                  {/* Large faded project number in the background */}
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                    <span className="absolute -right-4 -top-10 select-none text-[10rem] font-bold leading-none text-white/[0.04]">
                       {number}
-                    </p>
-                    <h3 className="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+                    </span>
+                  </div>
+
+                  <div className="relative">
+                    <h3 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
                       {project.title}
                     </h3>
                     <p className="mt-3 max-w-prose text-base leading-relaxed text-zinc-400">
                       {project.description}
                     </p>
-                    <p className="mt-3 text-sm text-zinc-300">
-                      <span className="mr-2 text-xs font-semibold uppercase tracking-widest text-zinc-500">My role</span>
-                      {project.role}
-                    </p>
                   </div>
 
                   {/* Tech tags */}
-                  <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
+                  <ul className="relative mt-6 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
                     {project.technologies.map((tech) => (
                       <li
                         key={tech}
@@ -128,7 +128,7 @@ export default function Projects() {
                   </ul>
 
                   {/* Links */}
-                  <div className="mt-8 flex flex-wrap gap-3">
+                  <div className="relative mt-8 flex flex-wrap gap-3">
                     {links.map((link, i) => (
                       <motion.a
                         key={link.label}
