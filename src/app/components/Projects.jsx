@@ -72,8 +72,23 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5 }}
-                className="grid items-center gap-8 py-12 first:pt-0 last:pb-0 lg:grid-cols-5 lg:gap-12 lg:py-16"
+                className="relative grid items-center gap-8 py-12 first:pt-0 last:pb-0 lg:grid-cols-5 lg:gap-12 lg:py-16"
               >
+                {/* Wide screens: the number sits in the page margin on the same side as the screenshot,
+                    rotated so the digits face it (left side reads bottom to top, right side top to
+                    bottom). Placing it in the first grid cell lines its top up with the top of the
+                    row, which is the top of the screenshot. */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute bottom-full col-start-1 row-start-1 hidden select-none text-7xl font-bold leading-none text-white/[0.08] min-[1400px]:block ${
+                    imageRight
+                      ? "left-full ml-6 origin-bottom-left rotate-90"
+                      : "right-full mr-6 origin-bottom-right -rotate-90"
+                  }`}
+                >
+                  {number}
+                </span>
+
                 {/* Screenshot (60% of the row on desktop) */}
                 <div className={`group lg:col-span-3 ${imageRight ? "lg:order-2" : ""}`}>
                   {/* Duplicate of the primary button for pointer users; hidden from keyboard/AT. */}
@@ -98,16 +113,12 @@ export default function Projects() {
                 </div>
 
                 {/* Text */}
-                {/* The top padding makes room for the number, so the title overlaps its lower part */}
-                <div className={`relative pt-16 md:pt-[5.5rem] lg:col-span-2 lg:pt-[6.25rem] ${imageRight ? "lg:order-1" : ""}`}>
-                  {/* Large faded project number behind the title */}
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-                    <span className="absolute left-0 top-0 select-none text-[6rem] font-bold leading-none text-white/[0.07] md:text-[8rem] lg:text-[9rem]">
+                <div className={`lg:col-span-2 ${imageRight ? "lg:order-1" : ""}`}>
+                  <div>
+                    {/* Narrower screens: a small number label instead of the side number */}
+                    <p aria-hidden="true" className="mb-3 text-sm font-medium tracking-widest text-white/40 min-[1400px]:hidden">
                       {number}
-                    </span>
-                  </div>
-
-                  <div className="relative">
+                    </p>
                     <h3 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
                       {project.title}
                     </h3>
@@ -117,7 +128,7 @@ export default function Projects() {
                   </div>
 
                   {/* Tech tags */}
-                  <ul className="relative mt-6 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
+                  <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
                     {project.technologies.map((tech) => (
                       <li
                         key={tech}
@@ -129,7 +140,7 @@ export default function Projects() {
                   </ul>
 
                   {/* Links */}
-                  <div className="relative mt-8 flex flex-wrap gap-3">
+                  <div className="mt-8 flex flex-wrap gap-3">
                     {links.map((link, i) => (
                       <motion.a
                         key={link.label}
