@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
@@ -41,6 +41,11 @@ const buttonPrimary = "bg-red-600 text-white hover:bg-red-500";
 const buttonSecondary = "border border-[#2c2c2c] bg-[#1c1c1c] text-stone-200 hover:border-red-500/70 hover:bg-[#1f1f1f]";
 
 export default function Projects() {
+  // Sofra's free server sleeps when unused, so wake it before someone opens the demo.
+  useEffect(() => {
+    fetch("https://sofra-api-qvhi.onrender.com/up", { mode: "no-cors" }).catch(() => {});
+  }, []);
+
   return (
     <section
       id="projects"
