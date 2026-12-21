@@ -160,7 +160,7 @@ export default function Contact() {
           </div>
 
           <div className="rounded-2xl border border-zinc-900 bg-[#121212] p-6 lg:col-span-7 lg:p-8">
-            <h3 className="text-4xl sm:text-5xl font-bold tracking-tight text-white">
+            <h3 className="text-2xl font-semibold tracking-tight text-white">
               Send me a message
             </h3>
 

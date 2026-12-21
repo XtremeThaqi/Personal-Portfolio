@@ -98,10 +98,11 @@ export default function Projects() {
                 </div>
 
                 {/* Text */}
-                <div className={`relative lg:col-span-2 ${imageRight ? "lg:order-1" : ""}`}>
-                  {/* Large faded project number in the background */}
+                {/* The top padding makes room for the number, so the title overlaps its lower part */}
+                <div className={`relative pt-16 md:pt-[5.5rem] lg:col-span-2 lg:pt-[6.25rem] ${imageRight ? "lg:order-1" : ""}`}>
+                  {/* Large faded project number behind the title */}
                   <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-                    <span className="absolute -right-4 -top-10 select-none text-[10rem] font-bold leading-none text-white/[0.04]">
+                    <span className="absolute left-0 top-0 select-none text-[6rem] font-bold leading-none text-white/[0.07] md:text-[8rem] lg:text-[9rem]">
                       {number}
                     </span>
                   </div>
