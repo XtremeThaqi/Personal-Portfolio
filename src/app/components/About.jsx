@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { FaReact, FaPhp, FaLaravel, FaPython, FaGitAlt, FaFigma, FaHtml5, FaJs } from 'react-icons/fa';
 import { RiNextjsFill, RiTailwindCssFill } from 'react-icons/ri';
 import { TbBrandFramerMotion, TbMasksTheater } from 'react-icons/tb';
-import { SiMysql, SiSupabase, SiPostgresql } from 'react-icons/si';
+import { SiC, SiMysql, SiSupabase, SiPostgresql, SiTypescript } from 'react-icons/si';
 
 // Each technology is listed once, grouped by where it's used.
 const stack = [
@@ -15,6 +15,7 @@ const stack = [
             { icon: <RiNextjsFill className="text-white" />, name: "Next.js" },
             { icon: <RiTailwindCssFill className="text-teal-400" />, name: "Tailwind CSS" },
             { icon: <FaJs className="text-[#F7DF1E]" />, name: "JavaScript" },
+            { icon: <SiTypescript className="text-[#3178C6]" />, name: "TypeScript" },
             { icon: <FaHtml5 className="text-[#E34F26]" />, name: "HTML5" },
             { icon: <TbBrandFramerMotion className="text-pink-500" />, name: "Framer Motion" },
         ],
@@ -28,6 +29,7 @@ const stack = [
             { icon: <SiSupabase className="text-[#3ECF8E]" />, name: "Supabase" },
             { icon: <SiPostgresql className="text-[#699ECA]" />, name: "PostgreSQL" },
             { icon: <FaPython className="text-[#4B8BBE]" />, name: "Python" },
+            { icon: <SiC className="text-[#A8B9CC]" />, name: "C" },
         ],
     },
     {
