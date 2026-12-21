@@ -21,7 +21,7 @@ const ogImage = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Erblin Thaqi | Full-Stack Developer. Web apps for restaurants and small businesses.",
+  alt: "Erblin Thaqi | Full-Stack Developer. I build web apps, the interface and everything behind it.",
 };
 
 export const metadata: Metadata = {
