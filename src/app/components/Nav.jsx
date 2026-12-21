@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { FiHome, FiUser } from 'react-icons/fi';
 import { MdMail } from 'react-icons/md';
 import { CgWorkAlt } from 'react-icons/cg';
@@ -16,16 +16,11 @@ const navData = [
 export default function Nav() {
     const [activeTab, setActiveTab] = useState(1);
     const [justClicked, setJustClicked] = useState(false);
-    const reduceMotion = useReducedMotion();
 
-    const goTo = (e, item) => {
-        e.preventDefault();
+    // The browser does the scrolling (see globals.css); this only moves the underline.
+    const handleClick = (item) => {
         setJustClicked(true);
         setActiveTab(item.id);
-        document.querySelector(item.href)?.scrollIntoView({
-            behavior: reduceMotion ? 'auto' : 'smooth',
-            block: 'start',
-        });
     };
 
     // Scroll-based active tab detection
@@ -81,7 +76,7 @@ export default function Nav() {
                             <motion.a
                                 key={item.id}
                                 href={item.href}
-                                onClick={(e) => goTo(e, item)}
+                                onClick={() => handleClick(item)}
                                 aria-current={activeTab === item.id ? 'location' : undefined}
                                 onMouseEnter={() => {
                                     if (!justClicked) setActiveTab(item.id);
@@ -109,7 +104,7 @@ export default function Nav() {
                                 <motion.a
                                     key={item.id}
                                     href={item.href}
-                                    onClick={(e) => goTo(e, item)}
+                                    onClick={() => handleClick(item)}
                                     aria-label={item.name}
                                     aria-current={isActive ? 'location' : undefined}
                                     whileTap={{ scale: 0.9 }}

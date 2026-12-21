@@ -81,7 +81,7 @@ export default function About() {
                     transition={{ duration: 0.5, delay: 0.1 }}
                     className="mt-8 rounded-2xl border border-zinc-800/70 bg-zinc-900/40 p-6 lg:p-8"
                 >
-                    <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">Stack</h3>
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-400">Stack</h3>
                     <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-8 lg:grid-cols-[3fr_2fr_2fr] xl:grid-cols-3">
                         {stack.map(({ group, items }) => (
                             <div key={group}>

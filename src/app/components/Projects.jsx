@@ -37,7 +37,7 @@ const buttonBase =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold " +
   "transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " +
   "focus-visible:outline-red-500";
-const buttonPrimary = "bg-red-600 text-white hover:bg-red-500";
+const buttonPrimary = "bg-red-600 text-white hover:bg-red-700";
 const buttonSecondary = "border border-[#2c2c2c] bg-[#1c1c1c] text-stone-200 hover:border-red-500/70 hover:bg-[#1f1f1f]";
 
 export default function Projects() {

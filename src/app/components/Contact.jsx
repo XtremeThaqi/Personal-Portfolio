@@ -8,6 +8,7 @@ import emailjs from "@emailjs/browser";
 const EMAIL = "erblinthaqi40@gmail.com";
 const [EMAIL_LOCAL, EMAIL_DOMAIN] = EMAIL.split("@");
 const INITIAL_FORM = { name: "", email: "", message: "" };
+const SEND_TIMEOUT_MS = 15000;
 const FIELD_ORDER = ["name", "email", "message"];
 
 function validateField(name, value) {
@@ -86,12 +87,15 @@ export default function Contact() {
 
     setIsSubmitting(true);
     setFeedback(null);
+    let timer;
     try {
-      await emailjs.sendForm(
-        "service_x7ad9n2",
-        "template_dtq8b0u",
-        form.current
-      );
+      const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("timeout")), SEND_TIMEOUT_MS);
+      });
+      await Promise.race([
+        emailjs.sendForm("service_x7ad9n2", "template_dtq8b0u", form.current),
+        timeout,
+      ]);
       setFormData(INITIAL_FORM);
       setErrors({});
       setSubmitted(false);
@@ -100,9 +104,13 @@ export default function Contact() {
       console.error("EmailJS send failed:", error);
       setFeedback({
         type: "error",
-        text: "Your message couldn't be sent. Please try again or email me directly.",
+        text:
+          error?.message === "timeout"
+            ? `This is taking too long, so your message may not have been sent. You can email me at ${EMAIL}.`
+            : "Your message couldn't be sent. Please try again or email me directly.",
       });
     } finally {
+      clearTimeout(timer);
       setIsSubmitting(false);
     }
   }
@@ -131,7 +139,7 @@ export default function Contact() {
               Have a project in mind?
             </h2>
             <p className="mt-8 max-w-sm text-base leading-relaxed text-zinc-400">
-              Whether it&apos;s a website, an application, or an idea worth exploring, let&apos;s talk.
+              Whether it&apos;s a job, a website or an app idea, let&apos;s talk.
             </p>
 
             <a
@@ -224,7 +232,7 @@ export default function Contact() {
                   id="contact-message"
                   name="message"
                   rows={5}
-                  placeholder="Tell me about your project..."
+                  placeholder="Tell me about the job or project..."
                   value={formData.message}
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -240,7 +248,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-red-600 px-6 py-3.5 text-sm font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-red-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto motion-reduce:transform-none"
+                className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-red-600 px-6 py-3.5 text-sm font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-red-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto motion-reduce:transform-none"
               >
                 {isSubmitting ? (
                   "Sending..."

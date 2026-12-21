@@ -29,11 +29,15 @@ export default function Home({ showCv = false }) {
                         <span className="block text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none text-white">
                             Erblin Thaqi
                         </span>
-                        <span className="mt-4 block max-w-2xl text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight text-zinc-200">
+                        <span className="mt-4 block max-w-2xl text-3xl sm:text-4xl lg:text-5xl lg:max-[1100px]:text-[2.75rem] font-semibold leading-tight tracking-tight text-zinc-200">
                             I build web apps, the interface and{" "}
                             <span className="text-red-500">everything behind it</span>.
                         </span>
                     </h1>
+
+                    <p style={delay(30)} className="animate-fade-up mt-5 max-w-2xl text-lg leading-relaxed text-zinc-400">
+                        Open to junior full-stack roles and remote freelance work.
+                    </p>
 
                     {/* Buttons */}
                     <div
@@ -92,6 +96,7 @@ export default function Home({ showCv = false }) {
                                 src={project.image}
                                 alt=""
                                 fill
+                                loading={i === stack.length - 1 ? "eager" : "lazy"}
                                 sizes="(min-width: 1216px) 350px, 28vw"
                                 className={`object-cover ${stackLayout[i].image}`}
                             />

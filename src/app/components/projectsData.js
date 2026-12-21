@@ -17,7 +17,7 @@ export const projects = [
     {
         title: "DevTrack",
         description:
-            "A project tracker for developers with a task board, milestones, development notes, docs and Markdown reports. Built on Supabase Auth and Postgres with row-level security, tested with Playwright, and a shared demo that resets itself every hour.",
+            "A project tracker for developers with a task board, milestones, development notes, docs and Markdown reports. Built on Supabase Auth and Postgres with row-level security and tested with Playwright. The shared demo resets itself every hour.",
         image: devtrackImage,
         technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Playwright"],
         liveUrl: "https://devtrack-erblin.vercel.app/login",
