@@ -5,6 +5,22 @@ import bliniImage from "./images/blini-preview.webp"; // BLINI Restaurant App
 // Shared by the Projects section and the hero's screenshot stack.
 export const projects = [
     {
+        title: "DevTrack",
+        description:
+            "A project tracker I built for developers, with a task board, milestones, notes, docs and an activity timeline. You can try the demo without an account.",
+        points: [
+            "Each user connects their own GitHub, read-only. Their repos show up automatically with commits, pull requests and workflow runs.",
+            "I scanned my own app and fixed what mattered. For example, oversized profile data could make every page fail, so I blocked it with a database trigger.",
+            "Tests check that users can't see each other's data, and GitHub tokens are encrypted with AES-256-GCM.",
+            "The home page's main content went from 3.7\u00a0s to 1.0\u00a0s on a simulated slow phone in local tests.",
+        ],
+        image: devtrackImage,
+        technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Zod", "Vitest", "Playwright"],
+        liveUrl: "https://devtrack-erblin.vercel.app/login",
+        liveLabel: "Live demo",
+        codeUrl: "https://github.com/XtremeThaqi/DevTrack",
+    },
+    {
         title: "Sofra",
         description:
             "A pickup ordering app for restaurants, built as a school project. Customers, kitchen staff and managers each have their own screens, and order updates appear live without refreshing the page.",
@@ -13,16 +29,6 @@ export const projects = [
         liveUrl: "https://sofra-erblin.vercel.app",
         liveLabel: "Live demo",
         codeUrl: "https://github.com/XtremeThaqi/praktika-p2-thaqi",
-    },
-    {
-        title: "DevTrack",
-        description:
-            "A project tracker for developers with a task board, milestones, development notes, docs and Markdown reports. Built on Supabase Auth and Postgres with row-level security and tested with Playwright. The shared demo resets itself every hour.",
-        image: devtrackImage,
-        technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Playwright"],
-        liveUrl: "https://devtrack-erblin.vercel.app/login",
-        liveLabel: "Live demo",
-        codeUrl: "https://github.com/XtremeThaqi/DevTrack",
     },
     {
         title: "BLINI Restaurant",

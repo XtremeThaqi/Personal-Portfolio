@@ -4,10 +4,10 @@
 // The laptop is drawn here as SVG (no downloaded mockup or template), so the image can be
 // regenerated from a new screenshot at any time:
 //
-//   1. Save a 1440x900 screenshot of the DevTrack dashboard as scripts/mockups/devtrack-screenshot.png
+//   1. Save a 1168x730 screenshot, at 2x, of the DevTrack dashboard as scripts/mockups/devtrack-screenshot.png
 //   2. npm run mockup:devtrack
 //
-// The screen is 16:10, the same shape as a 1440x900 capture, so the screenshot fills it
+// The screen is 16:10, the same shape as a 1168x730 capture, so the screenshot fills it
 // exactly. A screenshot with another aspect ratio is scaled to cover the screen and trimmed
 // evenly from the long side (never stretched).
 
