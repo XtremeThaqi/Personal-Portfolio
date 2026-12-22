@@ -7,15 +7,9 @@ export const projects = [
     {
         title: "DevTrack",
         description:
-            "A project tracker I built for developers, with a task board, milestones, notes, docs and an activity timeline. You can try the demo without an account.",
-        points: [
-            "Each user connects their own GitHub, read-only. Their repos show up automatically with commits, pull requests and workflow runs.",
-            "I scanned my own app and fixed what mattered. For example, oversized profile data could make every page fail, so I blocked it with a database trigger.",
-            "Tests check that users can't see each other's data, and GitHub tokens are encrypted with AES-256-GCM.",
-            "The home page's main content went from 3.7\u00a0s to 1.0\u00a0s on a simulated slow phone in local tests.",
-        ],
+            "A project tracker for developers, with a task board, notes and an activity timeline. Users connect their own GitHub and their repos show up automatically. I security-tested it myself, and you can try the demo without an account.",
         image: devtrackImage,
-        technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Zod", "Vitest", "Playwright"],
+        technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
         liveUrl: "https://devtrack-erblin.vercel.app/login",
         liveLabel: "Live demo",
         codeUrl: "https://github.com/XtremeThaqi/DevTrack",

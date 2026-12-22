@@ -95,7 +95,7 @@ export default function Projects() {
                 </span>
 
                 {/* Screenshot (60% of the row on desktop) */}
-                <div className={`group lg:col-span-3 lg:self-start ${imageRight ? "lg:order-2" : ""}`}>
+                <div className={`group lg:col-span-3 ${imageRight ? "lg:order-2" : ""}`}>
                   {/* Duplicate of the primary button for pointer users; hidden from keyboard/AT. */}
                   <a
                     href={links[0]?.href}
@@ -130,13 +130,6 @@ export default function Projects() {
                     <p className="mt-3 max-w-prose text-base leading-relaxed text-zinc-400">
                       {project.description}
                     </p>
-                    {project.points && (
-                      <ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 text-base leading-relaxed text-zinc-400 marker:text-red-500">
-                        {project.points.map((point) => (
-                          <li key={point}>{point}</li>
-                        ))}
-                      </ul>
-                    )}
                   </div>
 
                   {/* Tech tags */}
