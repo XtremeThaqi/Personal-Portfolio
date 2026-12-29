@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { FaReact, FaPhp, FaLaravel, FaPython, FaGitAlt, FaFigma, FaHtml5, FaJs } from 'react-icons/fa';
+import { FaReact, FaPhp, FaLaravel, FaPython, FaGitAlt, FaFigma, FaHtml5, FaJs, FaDocker } from 'react-icons/fa';
 import { RiNextjsFill, RiTailwindCssFill } from 'react-icons/ri';
-import { TbBrandFramerMotion, TbMasksTheater } from 'react-icons/tb';
+import { TbBrandFramerMotion, TbBrandReactNative, TbMasksTheater } from 'react-icons/tb';
 import { SiC, SiMysql, SiSupabase, SiPostgresql, SiTypescript } from 'react-icons/si';
 
 // Each technology is listed once, grouped by where it's used.
@@ -12,6 +12,7 @@ const stack = [
         group: "Frontend",
         items: [
             { icon: <FaReact className="text-cyan-400" />, name: "React" },
+            { icon: <TbBrandReactNative className="text-cyan-400" />, name: "React Native" },
             { icon: <RiNextjsFill className="text-white" />, name: "Next.js" },
             { icon: <RiTailwindCssFill className="text-teal-400" />, name: "Tailwind CSS" },
             { icon: <FaJs className="text-[#F7DF1E]" />, name: "JavaScript" },
@@ -36,6 +37,7 @@ const stack = [
         group: "Tools",
         items: [
             { icon: <FaGitAlt className="text-[#F1502F]" />, name: "Git" },
+            { icon: <FaDocker className="text-[#2496ED]" />, name: "Docker" },
             { icon: <FaFigma className="text-red-400" />, name: "Figma" },
             { icon: <TbMasksTheater className="text-[#2EAD33]" />, name: "Playwright" },
         ],
@@ -64,8 +66,9 @@ export default function About() {
                     className="mt-8 max-w-3xl space-y-5"
                 >
                     <p className="text-lg text-zinc-300 leading-relaxed">
-                        I&apos;m a full-stack developer from Kosovo. I build websites and web apps from start to finish: the
-                        design, the front end, and the backend that runs it, using React, Next.js and Laravel.
+                        I&apos;m a full-stack developer from Kosovo. I build websites, web apps and mobile apps from start to
+                        finish: the design, the front end, and the backend that runs it, using React, Next.js, React Native
+                        and Laravel.
                     </p>
                     <p className="text-lg text-zinc-300 leading-relaxed">
                         I like taking a project from a rough idea to something real people use, and I care about the details

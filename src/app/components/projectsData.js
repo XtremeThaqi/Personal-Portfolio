@@ -1,9 +1,20 @@
+import habitImage from "./images/habit-preview.webp"; // Habit, three phones with the three looks
 import sofraImage from "./images/sofra-preview.webp"; // Sofra pickup ordering app (same laptop mockup as DevTrack)
 import devtrackImage from "./images/devtrack-preview.webp"; // DevTrack project tracker (laptop mockup, built by scripts/build-devtrack-mockup.mjs)
 import bliniImage from "./images/blini-preview.webp"; // BLINI Restaurant App
 
 // Shared by the Projects section and the hero's screenshot stack.
 export const projects = [
+    {
+        title: "Habit",
+        description:
+            "A habit tracker for your phone, with three completely different looks. It has streaks, a focus timer, statistics and reminders, all running on my own API. Add it to your Home Screen like an app, or try the demo without an account.",
+        image: habitImage,
+        technologies: ["React Native", "Expo", "JavaScript", "Laravel", "MySQL", "Docker"],
+        liveUrl: "https://habit-erblin.vercel.app",
+        liveLabel: "Live demo",
+        codeUrl: "https://github.com/XtremeThaqi/Habit-Tracker",
+    },
     {
         title: "DevTrack",
         description:

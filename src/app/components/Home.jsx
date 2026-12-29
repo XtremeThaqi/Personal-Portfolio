@@ -30,7 +30,7 @@ export default function Home({ showCv = false }) {
                             Erblin Thaqi
                         </span>
                         <span className="mt-4 block max-w-2xl text-3xl sm:text-4xl lg:text-5xl lg:max-[1100px]:text-[2.75rem] font-semibold leading-tight tracking-tight text-zinc-200">
-                            I build web apps, the interface and{" "}
+                            I build web and mobile apps, the interface and{" "}
                             <span className="text-red-500">everything behind it</span>.
                         </span>
                     </h1>

@@ -6,7 +6,8 @@
 // pages are prerendered, so a per-request nonce isn't possible without making every page
 // dynamic. style-src needs it for framer-motion's inline styles.
 // connect-src: the contact form sends through EmailJS (api.emailjs.com) from the browser,
-// and the Work section wakes up the Sofra demo server (sofra-api-qvhi.onrender.com).
+// and the Work section wakes up the demo servers of Sofra (sofra-api-qvhi.onrender.com)
+// and Habit (habit-api-erblin.onrender.com).
 // frame-src: Netlify injects its review toolbar into deploy previews and branch deploys only,
 // and it frames app.netlify.com. Netlify sets CONTEXT at build time; production stays strict.
 const isNetlifyPreview = ["deploy-preview", "branch-deploy"].includes(process.env.CONTEXT);
@@ -18,7 +19,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self' https://api.emailjs.com https://sofra-api-qvhi.onrender.com",
+  "connect-src 'self' https://api.emailjs.com https://sofra-api-qvhi.onrender.com https://habit-api-erblin.onrender.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

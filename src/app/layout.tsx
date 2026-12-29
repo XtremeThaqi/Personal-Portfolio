@@ -15,13 +15,13 @@ const siteUrl =
 const siteName = "Erblin Thaqi";
 const title = "Erblin Thaqi | Full-Stack Developer";
 const description =
-  "Erblin Thaqi is a full-stack developer from Kosovo who builds web apps, the interface and everything behind it, using React, Next.js and Laravel.";
+  "Erblin Thaqi is a full-stack developer from Kosovo who builds web and mobile apps, the interface and everything behind it, using React, Next.js, React Native and Laravel.";
 
 const ogImage = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Erblin Thaqi | Full-Stack Developer. I build web apps, the interface and everything behind it.",
+  alt: "Erblin Thaqi | Full-Stack Developer. I build web and mobile apps, the interface and everything behind it.",
 };
 
 export const metadata: Metadata = {
